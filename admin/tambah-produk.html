@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Tambah Produk - Admin Toko Game Anas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: { merah: "#a4161a", "merah-tua": "#7a1015" },
+            fontFamily: { poppins: ["Poppins", "Arial", "sans-serif"] },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="flex min-h-screen flex-col bg-gray-100 font-poppins leading-relaxed text-gray-800 md:flex-row"
+  >
+    <a
+      href="#konten-utama"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-white focus:p-2 focus:text-black"
+    >
+      Lompat ke konten utama
+    </a>
+
+    <aside class="bg-slate-900 text-slate-100 md:w-64 md:shrink-0">
+      <div class="px-4 py-4 md:py-6">
+        <p class="text-lg font-bold">Admin</p>
+        <p class="text-xs text-slate-300">Toko Game Anas</p>
+      </div>
+
+      <nav aria-label="Menu admin" class="px-2 pb-3 md:px-4 md:pb-6">
+        <ul class="flex gap-1 overflow-x-auto md:flex-col">
+          <li>
+            <a
+              href="dashboard.html"
+              class="block whitespace-nowrap rounded-md px-3 py-2 text-sm transition hover:bg-slate-800 aria-[current=page]:bg-merah aria-[current=page]:font-semibold"
+              >Dashboard</a
+            >
+          </li>
+          <li>
+            <a
+              href="produk.html"
+              class="block whitespace-nowrap rounded-md px-3 py-2 text-sm transition hover:bg-slate-800 aria-[current=page]:bg-merah aria-[current=page]:font-semibold"
+              >Produk</a
+            >
+          </li>
+          <li>
+            <a
+              href="tambah-produk.html"
+              aria-current="page"
+              class="block whitespace-nowrap rounded-md px-3 py-2 text-sm transition hover:bg-slate-800 aria-[current=page]:bg-merah aria-[current=page]:font-semibold"
+              >Tambah Produk</a
+            >
+          </li>
+          <li>
+            <a
+              href="../index.html"
+              class="block whitespace-nowrap rounded-md px-3 py-2 text-sm transition hover:bg-slate-800"
+              >Lihat Toko</a
+            >
+          </li>
+          <li>
+            <a
+              href="login.html"
+              class="block whitespace-nowrap rounded-md px-3 py-2 text-sm transition hover:bg-slate-800"
+              >Keluar</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main id="konten-utama" class="min-w-0 flex-1 p-4 md:p-8">
+      <h1 class="text-2xl font-bold">Tambah Produk</h1>
+      <p class="mt-1 text-sm text-gray-600">Isi data game yang akan dijual.</p>
+
+      <form
+        action="produk.html"
+        class="mt-6 max-w-2xl space-y-4 rounded-lg border border-gray-200 bg-white p-6 shadow-sm"
+      >
+        <div>
+          <label for="nama" class="mb-1 block text-sm font-semibold"
+            >Nama Game</label
+          >
+          <input
+            type="text"
+            id="nama"
+            name="nama"
+            required
+            minlength="3"
+            class="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
+          />
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="platform" class="mb-1 block text-sm font-semibold"
+              >Platform</label
+            >
+            <select
+              id="platform"
+              name="platform"
+              required
+              class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
+            >
+              <option value="">Pilih platform</option>
+              <option value="PS4">PS4</option>
+              <option value="Nintendo Switch">Nintendo Switch</option>
+            </select>
+          </div>
+          <div>
+            <label for="kondisi" class="mb-1 block text-sm font-semibold"
+              >Kondisi</label
+            >
+            <select
+              id="kondisi"
+              name="kondisi"
+              required
+              class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
+            >
+              <option value="Baru">Baru</option>
+              <option value="Bekas">Bekas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="harga" class="mb-1 block text-sm font-semibold"
+              >Harga (Rp)</label
+            >
+            <input
+              type="number"
+              id="harga"
+              name="harga"
+              min="0"
+              step="1000"
+              required
+              aria-describedby="hint-harga"
+              class="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
+            />
+            <p id="hint-harga" class="mt-1 text-xs text-gray-600">
+              Isi angka saja, tanpa titik. Contoh: 250000
+            </p>
+          </div>
+          <div>
+            <label for="stok" class="mb-1 block text-sm font-semibold"
+              >Stok</label
+            >
+            <input
+              type="number"
+              id="stok"
+              name="stok"
+              min="0"
+              step="1"
+              required
+              class="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="genre" class="mb-1 block text-sm font-semibold"
+            >Genre</label
+          >
+          <input
+            type="text"
+            id="genre"
+            name="genre"
+            class="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
+          />
+        </div>
+
+        <div>
+          <label for="deskripsi" class="mb-1 block text-sm font-semibold"
+            >Deskripsi</label
+          >
+          <textarea
+            id="deskripsi"
+            name="deskripsi"
+            rows="4"
+            class="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="gambar" class="mb-1 block text-sm font-semibold"
+            >Gambar Sampul</label
+          >
+          <input
+            type="file"
+            id="gambar"
+            name="gambar"
+            accept="image/*"
+            required
+            class="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-merah file:px-4 file:py-2 file:text-white hover:file:bg-merah-tua"
+          />
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button
+            type="submit"
+            class="rounded-full bg-merah px-6 py-2 font-semibold text-white transition hover:bg-merah-tua"
+          >
+            Simpan Produk
+          </button>
+          <a
+            href="produk.html"
+            class="rounded-full border border-gray-300 px-6 py-2 transition hover:bg-gray-100"
+            >Batal</a
+          >
+        </div>
+      </form>
+    </main>
+  </body>
+</html>
