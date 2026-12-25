@@ -23,6 +23,17 @@
         },
       };
     </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎮%3C/text%3E%3C/svg%3E"
+    />
+    <script>
+      try {
+        if (localStorage.getItem("tema-toko") === "gelap") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (error) {}
+    </script>
   </head>
   <body
     class="flex min-h-screen flex-col bg-gray-100 font-poppins leading-relaxed text-gray-800 dark:bg-slate-950 dark:text-slate-100"
@@ -57,13 +68,36 @@
                 Cari
               </button>
             </form>
+            <form>
+              <button
+                type="button"
+                data-tema-tombol
+                aria-pressed="false"
+                aria-label="Tema gelap"
+                class="rounded-md bg-merah-tua px-3 py-2 text-white transition hover:bg-black"
+              >
+                <span aria-hidden="true" data-tema-ikon>🌙</span>
+              </button>
+            </form>
           </div>
         </div>
       </div>
 
       <nav aria-label="navigasi utama" class="bg-merah-tua">
+        <div class="mx-auto max-w-6xl px-4 py-2 sm:hidden">
+          <button
+            type="button"
+            id="tombol-menu"
+            aria-expanded="false"
+            aria-controls="menu-utama"
+            class="rounded-md border border-white/40 px-3 py-2 text-sm font-semibold text-white transition hover:bg-black/30"
+          >
+            <span aria-hidden="true">☰</span> Menu
+          </button>
+        </div>
         <ul
-          class="mx-auto flex max-w-6xl gap-3 overflow-x-auto whitespace-nowrap px-4 sm:justify-center text-sm sm:gap-6 sm:text-base"
+          id="menu-utama"
+          class="mx-auto hidden max-w-6xl px-4 pb-2 text-sm sm:flex sm:justify-center sm:gap-6 sm:pb-0 sm:text-base"
         >
           <li>
             <a

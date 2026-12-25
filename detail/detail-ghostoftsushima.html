@@ -23,6 +23,17 @@
         },
       };
     </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎮%3C/text%3E%3C/svg%3E"
+    />
+    <script>
+      try {
+        if (localStorage.getItem("tema-toko") === "gelap") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (error) {}
+    </script>
   </head>
   <body
     class="flex min-h-screen flex-col bg-gray-100 font-poppins leading-relaxed text-gray-800 dark:bg-slate-950 dark:text-slate-100"
@@ -57,13 +68,36 @@
                 Cari
               </button>
             </form>
+            <form>
+              <button
+                type="button"
+                data-tema-tombol
+                aria-pressed="false"
+                aria-label="Tema gelap"
+                class="rounded-md bg-merah-tua px-3 py-2 text-white transition hover:bg-black"
+              >
+                <span aria-hidden="true" data-tema-ikon>🌙</span>
+              </button>
+            </form>
           </div>
         </div>
       </div>
 
       <nav aria-label="navigasi utama" class="bg-merah-tua">
+        <div class="mx-auto max-w-6xl px-4 py-2 sm:hidden">
+          <button
+            type="button"
+            id="tombol-menu"
+            aria-expanded="false"
+            aria-controls="menu-utama"
+            class="rounded-md border border-white/40 px-3 py-2 text-sm font-semibold text-white transition hover:bg-black/30"
+          >
+            <span aria-hidden="true">☰</span> Menu
+          </button>
+        </div>
         <ul
-          class="mx-auto flex max-w-6xl gap-3 overflow-x-auto whitespace-nowrap px-4 sm:justify-center text-sm sm:gap-6 sm:text-base"
+          id="menu-utama"
+          class="mx-auto hidden max-w-6xl px-4 pb-2 text-sm sm:flex sm:justify-center sm:gap-6 sm:pb-0 sm:text-base"
         >
           <li>
             <a
@@ -190,6 +224,92 @@
           </div>
         </div>
       </div>
+      <section class="mt-12" aria-labelledby="judul-pemesanan">
+        <h2 id="judul-pemesanan" class="text-xl font-bold">
+          Informasi Pemesanan
+        </h2>
+
+        <div
+          data-tabs
+          class="mt-4 rounded-lg border border-gray-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900"
+        >
+          <div
+            role="tablist"
+            aria-label="Informasi pemesanan"
+            class="flex overflow-x-auto border-b border-gray-200 dark:border-slate-700"
+          >
+            <button
+              type="button"
+              role="tab"
+              id="tab-cara"
+              data-tab="panel-cara"
+              aria-selected="true"
+              aria-controls="panel-cara"
+              class="whitespace-nowrap border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-gray-600 transition hover:text-merah aria-selected:border-merah aria-selected:text-merah dark:text-slate-300 dark:hover:text-red-300 dark:aria-selected:border-red-300 dark:aria-selected:text-red-300"
+            >
+              Cara Memesan
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-jam"
+              data-tab="panel-jam"
+              aria-selected="false"
+              aria-controls="panel-jam"
+              class="whitespace-nowrap border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-gray-600 transition hover:text-merah aria-selected:border-merah aria-selected:text-merah dark:text-slate-300 dark:hover:text-red-300 dark:aria-selected:border-red-300 dark:aria-selected:text-red-300"
+            >
+              Jam Buka
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-lokasi"
+              data-tab="panel-lokasi"
+              aria-selected="false"
+              aria-controls="panel-lokasi"
+              class="whitespace-nowrap border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-gray-600 transition hover:text-merah aria-selected:border-merah aria-selected:text-merah dark:text-slate-300 dark:hover:text-red-300 dark:aria-selected:border-red-300 dark:aria-selected:text-red-300"
+            >
+              Lokasi
+            </button>
+          </div>
+
+          <div
+            id="panel-cara"
+            role="tabpanel"
+            aria-labelledby="tab-cara"
+            data-panel
+            class="p-5 text-sm"
+          >
+            <ol class="list-decimal space-y-1 pl-5">
+              <li>Pilih game di halaman Katalog.</li>
+              <li>Buka halaman detail untuk melihat harga dan spesifikasi.</li>
+              <li>Klik tombol Pesan untuk menghubungi kami lewat WhatsApp.</li>
+            </ol>
+          </div>
+
+          <div
+            id="panel-jam"
+            role="tabpanel"
+            aria-labelledby="tab-jam"
+            data-panel
+            class="hidden p-5 text-sm"
+          >
+            <p>Senin-Sabtu, pukul 09.00-20.00.</p>
+          </div>
+
+          <div
+            id="panel-lokasi"
+            role="tabpanel"
+            aria-labelledby="tab-lokasi"
+            data-panel
+            class="hidden p-5 text-sm"
+          >
+            <p>
+              Jl. Rahadi Ismail Ds. Padang, Kec. Benua Kayong, Kab. Ketapang.
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="mt-12 bg-merah-tua text-white">
