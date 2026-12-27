@@ -66,6 +66,7 @@
       </h3>
       <p class="mb-2 w-fit rounded-full border border-gray-300 px-3 py-0.5 text-xs font-semibold text-gray-500 dark:border-slate-600 dark:text-slate-400"><?= $p["kategori"] ?></p>
       <p class="mb-3 font-bold text-merah dark:text-green-400"><?= formatRupiah($p["harga"]) ?></p>
+      <p class="mb-3 text-xs text-gray-600 dark:text-slate-300"><?= singkatDeskripsi($p["deskripsi"], 50) ?></p>
       <a href="<?= $link ?>" class="mt-auto rounded-full bg-merah py-2 text-center text-white transition hover:bg-merah-tua">Lihat Detail</a>
     </article>
   <?php endforeach; ?>

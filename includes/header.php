@@ -49,7 +49,7 @@
         <div
           class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between"
         >
-          <h1 class="text-2xl font-bold tracking-wide text-white">
+          <h1 class="text-2xl font-bold tracking-wide text-center text-white">
             Toko Game Anas
           </h1>
 
