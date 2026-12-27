@@ -1,108 +1,8 @@
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex" />
-    <title>Produk - Admin Toko Game Anas</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            colors: { merah: "#a4161a", "merah-tua": "#7a1015" },
-            fontFamily: { poppins: ["Poppins", "Arial", "sans-serif"] },
-          },
-        },
-      };
-    </script>
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎮%3C/text%3E%3C/svg%3E"
-    />
-    <script>
-      try {
-        if (localStorage.getItem("tema-toko") === "gelap") {
-          document.documentElement.classList.add("dark");
-        }
-      } catch (error) {}
-    </script>
-  </head>
-  <body
-    class="flex min-h-screen flex-col bg-gray-100 font-poppins dark:bg-slate-950 dark:text-slate-100 leading-relaxed text-gray-800 md:flex-row"
-  >
-    <a
-      href="#konten-utama"
-      class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-white focus:p-2 focus:text-black"
-    >
-      Lompat ke konten utama
-    </a>
-
-    <aside class="bg-merah text-slate-100 md:w-64 md:shrink-0">
-      <div class="px-4 py-4 md:py-6">
-        <p class="text-lg font-bold">Admin</p>
-        <p class="text-xs text-slate-300">Toko Game Anas</p>
-        <button
-          type="button"
-          data-tema-tombol
-          aria-pressed="false"
-          aria-label="Tema gelap"
-          class="mt-3 rounded-md bg-merah-tua px-3 py-1 text-sm text-white transition hover:bg-black"
-        >
-          <span aria-hidden="true" data-tema-ikon>🌙</span>
-          <span class="text-xs">Tema</span>
-        </button>
-      </div>
-
-      <nav aria-label="Menu admin" class="px-2 pb-3 md:px-4 md:pb-6">
-        <ul class="flex gap-1 overflow-x-auto md:flex-col">
-          <li>
-            <a
-              href="dashboard.html"
-              class="block whitespace-nowrap rounded-md px-3 py-2 text-sm transition hover:bg-red-700"
-              >Dashboard</a
-            >
-          </li>
-          <li>
-            <a
-              href="produk.html"
-              aria-current="page"
-              class="block whitespace-nowrap rounded-md px-3 py-2 text-sm transition hover:bg-red-800 aria-[current=page]:bg-slate-900 aria-[current=page]:font-semibold"
-              >Produk</a
-            >
-          </li>
-          <li>
-            <a
-              href="tambah-produk.html"
-              class="block whitespace-nowrap rounded-md px-3 py-2 text-sm transition hover:bg-red-700"
-              >Tambah Produk</a
-            >
-          </li>
-          <li>
-            <a
-              href="../index.html"
-              class="block whitespace-nowrap rounded-md px-3 py-2 text-sm transition hover:bg-red-700"
-              >Lihat Toko</a
-            >
-          </li>
-          <li>
-            <a
-              href="login.html"
-              class="block whitespace-nowrap rounded-md px-3 py-2 text-sm transition hover:bg-red-700"
-              >Keluar</a
-            >
-          </li>
-        </ul>
-      </nav>
-    </aside>
-
+<?php
+ $judul = "Produk";
+ $halaman_aktif = "produk";
+ require "../includes/header-admin.php";
+?>
     <main id="konten-utama" class="min-w-0 flex-1 p-4 md:p-8">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -112,13 +12,13 @@
           </p>
         </div>
         <a
-          href="tambah-produk.html"
+          href="tambah-produk.php"
           class="rounded-full bg-merah px-5 py-2 text-sm font-semibold text-white transition hover:bg-merah-tua"
           >Tambah Produk</a
         >
       </div>
       <div
-        class="mt-6 overflow-x-auto rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm"
+        class="relative mt-6 overflow-x-auto rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm"
       >
         <table class="w-full min-w-[40rem] text-sm">
           <caption class="sr-only">
@@ -155,7 +55,7 @@
               <td class="px-4 py-3">
                 <div class="flex gap-2">
                   <a
-                    href="edit-produk.html"
+                    href="edit-produk.php"
                     aria-label="Edit Metal Gear Solid 5: The Phantom Pain"
                     class="rounded-md border border-gray-300 dark:border-slate-600 px-3 py-1 text-xs font-semibold transition hover:bg-gray-100 dark:hover:bg-slate-800"
                     >Edit</a
@@ -187,7 +87,7 @@
               <td class="px-4 py-3">
                 <div class="flex gap-2">
                   <a
-                    href="edit-produk.html"
+                    href="edit-produk.php"
                     aria-label="Edit Death Stranding"
                     class="rounded-md border border-gray-300 dark:border-slate-600 px-3 py-1 text-xs font-semibold transition hover:bg-gray-100 dark:hover:bg-slate-800"
                     >Edit</a
@@ -219,7 +119,7 @@
               <td class="px-4 py-3">
                 <div class="flex gap-2">
                   <a
-                    href="edit-produk.html"
+                    href="edit-produk.php"
                     aria-label="Edit Red Dead Redemption 2"
                     class="rounded-md border border-gray-300 dark:border-slate-600 px-3 py-1 text-xs font-semibold transition hover:bg-gray-100 dark:hover:bg-slate-800"
                     >Edit</a
@@ -251,7 +151,7 @@
               <td class="px-4 py-3">
                 <div class="flex gap-2">
                   <a
-                    href="edit-produk.html"
+                    href="edit-produk.php"
                     aria-label="Edit Ghost Of Tsushima"
                     class="rounded-md border border-gray-300 dark:border-slate-600 px-3 py-1 text-xs font-semibold transition hover:bg-gray-100 dark:hover:bg-slate-800"
                     >Edit</a
@@ -283,7 +183,7 @@
               <td class="px-4 py-3">
                 <div class="flex gap-2">
                   <a
-                    href="edit-produk.html"
+                    href="edit-produk.php"
                     aria-label="Edit Grand Theft Auto 5"
                     class="rounded-md border border-gray-300 dark:border-slate-600 px-3 py-1 text-xs font-semibold transition hover:bg-gray-100 dark:hover:bg-slate-800"
                     >Edit</a
@@ -315,7 +215,7 @@
               <td class="px-4 py-3">
                 <div class="flex gap-2">
                   <a
-                    href="edit-produk.html"
+                    href="edit-produk.php"
                     aria-label="Edit The Legend Of Zelda: Breath Of The Wild"
                     class="rounded-md border border-gray-300 dark:border-slate-600 px-3 py-1 text-xs font-semibold transition hover:bg-gray-100 dark:hover:bg-slate-800"
                     >Edit</a
@@ -388,6 +288,5 @@
         </div>
       </div>
     </div>
-    <script src="../assets/js/main.js"></script>
-  </body>
-</html>
+
+<?php require "../includes/footer-admin.php"; ?>

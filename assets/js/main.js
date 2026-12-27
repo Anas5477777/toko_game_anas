@@ -113,7 +113,7 @@ function initMenuMobile() {
   });
 }
 
-// ===== 5. Accordion eksklusif (FAQ di index.html) =====
+// ===== 5. Accordion eksklusif (FAQ di index.php) =====
 function initAccordion() {
   const semuaTombol = document.querySelectorAll(".faq-tombol");
   if (semuaTombol.length === 0) return;
@@ -161,7 +161,7 @@ function initTab() {
   });
 }
 
-// ===== 7. Modal hapus produk (admin/produk.html) =====
+// ===== 7. Modal hapus produk (admin/produk.php) =====
 function initHapusProduk() {
   const modal = document.querySelector("#modal-hapus");
   const tombolKonfirmasi = document.querySelector("#konfirmasi-hapus");
@@ -194,7 +194,7 @@ function initHapusProduk() {
   });
 }
 
-// ===== 8. Modal galeri produk (index.html dan katalog.html) =====
+// ===== 8. Modal galeri produk (index.php dan katalog.php) =====
 function initGaleri() {
   const modal = document.querySelector("#modal-galeri");
   if (!modal) return;
@@ -237,95 +237,47 @@ function initFormDemo() {
   });
 }
 
-//==== 10. Data Produk =====
-let dataProduk = []; // diisi dari produk.json
-function buatKartu(p) {
-  const link = `detail/detail-${p.detail}.html`;
-  const label = p.terlaris
-    ? `<span class="absolute left-2 top-2 rounded-full bg-merah/90 px-2 py-0.5 text-xs font-semibold text-white">Terlaris</span>`
-    : "";
-
-  return `
-    <article class="relative flex flex-col rounded-lg border border-gray-200 bg-white p-3 shadow-sm transition duration-500 hover:-translate-y-2 hover:shadow-md hover:bg-gray-100 dark:border-slate-700 dark:bg-slate-900">
-      ${label}
-      <a href="${link}" data-galeri aria-haspopup="dialog">
-        <img src="assets/img/${p.gambar}" alt="${p.nama}" class="mx-auto h-48 w-full rounded-md object-contain sm:h-60" />
-      </a>
-      <h3 class="mb-2 mt-3 text-sm font-semibold leading-snug sm:text-base">
-        <a href="${link}" class="hover:text-merah hover:underline">${p.nama}</a>
-      </h3>
-      <p class="mb-2 w-fit rounded-full border border-gray-300 px-3 py-0.5 text-xs font-semibold text-gray-500 dark:border-slate-600 dark:text-slate-400">${p.kategori}</p>
-      <p class="mb-3 font-bold text-merah dark:text-green-400">Rp. ${p.harga.toLocaleString("id-ID")}</p>
-      <a href="${link}" class="mt-auto rounded-full bg-merah py-2 text-center text-white transition hover:bg-merah-tua">Lihat Detail</a>
-    </article>`;
-}
-
-let daftarAktif = dataProduk; // daftar yang sedang tampil
-
-function renderProduk(daftar) {
-  const wadah = document.querySelector("#daftar-produk");
-  if (!wadah) return;
-  daftarAktif = daftar;
-
-  const urut = [...daftar]; // salin dulu, data asli tidak berubah
-  const pilihan = document.querySelector("#urutkan").value;
-  if (pilihan === "termurah") urut.sort((a, b) => a.harga - b.harga);
-  if (pilihan === "termahal") urut.sort((a, b) => b.harga - a.harga);
-
-  wadah.innerHTML = urut.map(buatKartu).join("");
-
-  if (urut.length === 0) {
-    wadah.innerHTML = `<p class="col-span-full text-gray-600 dark:text-slate-300">Produk tidak ditemukan.</p>`;
-  }
-}
-
-async function muatProduk() {
-  const wadah = document.querySelector("#daftar-produk");
-  if (!wadah) return; // hanya untuk halaman katalog
-
-  try {
-    const respons = await fetch("assets/data/produk.json");
-    if (!respons.ok) throw new Error(`HTTP ${respons.status}`);
-    dataProduk = await respons.json();
-    console.table(dataProduk);
-    renderProduk(dataProduk);
-  } catch (error) {
-    console.error("Gagal memuat produk:", error);
-    wadah.innerHTML = `<p class="col-span-full">Produk gagal dimuat.</p>`;
-  }
-}
-
-muatProduk();
-
-// ==== 11. Gabungan search dan filter ====
+// ===== 10. Search, filter, sort (kartu dibuat PHP) =====
 function perbarui() {
+  const wadah = document.querySelector("#daftar-produk");
   const kata = document.querySelector("#cari").value.toLowerCase();
-  const tombolAktif = document.querySelector(
-    '[data-filter][aria-pressed="true"]',
-  );
-  const kategori = tombolAktif.dataset.filter;
+  const kategori = document.querySelector('[data-filter][aria-pressed="true"]')
+    .dataset.filter;
+  const pilihan = document.querySelector("#urutkan").value;
 
-  const hasil = dataProduk
-    .filter((p) => p.nama.toLowerCase().includes(kata)) // cocok kata
-    .filter((p) => kategori === "Semua" || p.kategori === kategori); // cocok platform
+  const kartu = [...wadah.querySelectorAll("article")];
+  kartu.sort((a, b) => {
+    if (pilihan === "termurah") return a.dataset.harga - b.dataset.harga;
+    if (pilihan === "termahal") return b.dataset.harga - a.dataset.harga;
+    return a.dataset.urut - b.dataset.urut;
+  });
 
-  renderProduk(hasil);
+  let jumlah = 0;
+  kartu.forEach((k) => {
+    const cocok =
+      k.dataset.nama.toLowerCase().includes(kata) &&
+      (kategori === "Semua" || k.dataset.kategori === kategori);
+    k.classList.toggle("hidden", !cocok);
+    if (cocok) jumlah++;
+    wadah.appendChild(k); // susun ulang sesuai urutan
+  });
+
+  document
+    .querySelector("#pesan-kosong")
+    .classList.toggle("hidden", jumlah > 0);
 }
 
 function initSearch() {
   const input = document.querySelector("#cari");
   if (!input) return;
-
   input.addEventListener("input", perbarui);
-  document.querySelector("#form-cari").addEventListener("submit", (e) => {
-    e.preventDefault();
-  });
+  document
+    .querySelector("#form-cari")
+    .addEventListener("submit", (e) => e.preventDefault());
 }
 
-// ==== 12. Fitur filter kategori produk ====
 function initFilter() {
   const semuaTombol = document.querySelectorAll("[data-filter]");
-
   semuaTombol.forEach((tombol) => {
     tombol.addEventListener("click", () => {
       semuaTombol.forEach((t) => t.setAttribute("aria-pressed", t === tombol));
@@ -334,14 +286,12 @@ function initFilter() {
   });
 }
 
-// ==== 13. Fitur sort harga ====
 function initSort() {
   const pilih = document.querySelector("#urutkan");
-  if (!pilih) return;
-  pilih.addEventListener("change", () => renderProduk(daftarAktif));
+  if (pilih) pilih.addEventListener("change", perbarui);
 }
 
-// ===== 14. Jalankan semuanya =====
+// ===== 11. Jalankan semuanya =====
 jalankanAman("tema", initTema);
 jalankanAman("modal", initModal);
 jalankanAman("menu mobile", initMenuMobile);

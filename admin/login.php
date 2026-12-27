@@ -1,40 +1,8 @@
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex" />
-    <title>Masuk - Admin Toko Game Anas</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            colors: { merah: "#a4161a", "merah-tua": "#7a1015" },
-            fontFamily: { poppins: ["Poppins", "Arial", "sans-serif"] },
-          },
-        },
-      };
-    </script>
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎮%3C/text%3E%3C/svg%3E"
-    />
-    <script>
-      try {
-        if (localStorage.getItem("tema-toko") === "gelap") {
-          document.documentElement.classList.add("dark");
-        }
-      } catch (error) {}
-    </script>
-  </head>
+<?php
+$judul = "Masuk";
+require "../includes/head-admin.php";
+?>
+
   <body
     class="flex min-h-screen items-center justify-center bg-gray-100 p-4 font-poppins dark:bg-slate-950 dark:text-slate-100 text-gray-800"
   >
@@ -47,7 +15,7 @@
         Toko Game Anas
       </p>
 
-      <form action="dashboard.html" class="mt-6 space-y-4">
+      <form action="dashboard.php" class="mt-6 space-y-4">
         <div>
           <label for="email" class="mb-1 block text-sm font-semibold"
             >Email</label
@@ -86,11 +54,9 @@
         Validasi login sungguhan belum aktif.
       </p>
       <a
-        href="../index.html"
+        href="../index.php"
         class="mt-3 block text-center text-sm hover:text-merah hover:underline"
         >← Kembali ke toko</a
       >
     </main>
-    <script src="../assets/js/main.js"></script>
-  </body>
-</html>
+    <?php require "../includes/footer-admin.php"; ?>

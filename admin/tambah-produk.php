@@ -1,116 +1,17 @@
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex" />
-    <title>Edit Produk - Admin Toko Game Anas</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            colors: { merah: "#a4161a", "merah-tua": "#7a1015" },
-            fontFamily: { poppins: ["Poppins", "Arial", "sans-serif"] },
-          },
-        },
-      };
-    </script>
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎮%3C/text%3E%3C/svg%3E"
-    />
-    <script>
-      try {
-        if (localStorage.getItem("tema-toko") === "gelap") {
-          document.documentElement.classList.add("dark");
-        }
-      } catch (error) {}
-    </script>
-  </head>
-  <body
-    class="flex min-h-screen flex-col bg-gray-100 font-poppins dark:bg-slate-950 dark:text-slate-100 leading-relaxed text-gray-800 md:flex-row"
-  >
-    <a
-      href="#konten-utama"
-      class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-white focus:p-2 focus:text-black"
-    >
-      Lompat ke konten utama
-    </a>
-
-    <aside class="bg-merah text-slate-100 md:w-64 md:shrink-0">
-      <div class="px-4 py-4 md:py-6">
-        <p class="text-lg font-bold">Admin</p>
-        <p class="text-xs text-slate-300">Toko Game Anas</p>
-        <button
-          type="button"
-          data-tema-tombol
-          aria-pressed="false"
-          aria-label="Tema gelap"
-          class="mt-3 rounded-md bg-merah-tua px-3 py-1 text-sm text-white transition hover:bg-black"
-        >
-          <span aria-hidden="true" data-tema-ikon>🌙</span>
-          <span class="text-xs">Tema</span>
-        </button>
-      </div>
-
-      <nav aria-label="Menu admin" class="px-2 pb-3 md:px-4 md:pb-6">
-        <ul class="flex gap-1 overflow-x-auto md:flex-col">
-          <li>
-            <a
-              href="dashboard.html"
-              class="block whitespace-nowrap rounded-md px-3 py-2 text-sm transition hover:bg-red-700"
-              >Dashboard</a
-            >
-          </li>
-          <li>
-            <a
-              href="produk.html"
-              aria-current="page"
-              class="block whitespace-nowrap rounded-md px-3 py-2 text-sm transition hover:bg-red-800 aria-[current=page]:bg-slate-900 aria-[current=page]:font-semibold"
-              >Produk</a
-            >
-          </li>
-          <li>
-            <a
-              href="tambah-produk.html"
-              class="block whitespace-nowrap rounded-md px-3 py-2 text-sm transition hover:bg-red-700"
-              >Tambah Produk</a
-            >
-          </li>
-          <li>
-            <a
-              href="../index.html"
-              class="block whitespace-nowrap rounded-md px-3 py-2 text-sm transition hover:bg-red-700"
-              >Lihat Toko</a
-            >
-          </li>
-          <li>
-            <a
-              href="login.html"
-              class="block whitespace-nowrap rounded-md px-3 py-2 text-sm transition hover:bg-red-700"
-              >Keluar</a
-            >
-          </li>
-        </ul>
-      </nav>
-    </aside>
+<?php
+$judul = "Tambah Produk";
+$halaman_aktif = "tambah-produk";
+require "../includes/header-admin.php";
+?>
 
     <main id="konten-utama" class="min-w-0 flex-1 p-4 md:p-8">
-      <h1 class="text-2xl font-bold">Edit Produk</h1>
+      <h1 class="text-2xl font-bold">Tambah Produk</h1>
       <p class="mt-1 text-sm text-gray-600 dark:text-slate-300">
-        Mengubah data: Death Stranding
+        Isi data game yang akan dijual.
       </p>
 
       <form
-        action="produk.html"
+        action="produk.php"
         class="mt-6 max-w-2xl space-y-4 rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-sm"
       >
         <div>
@@ -123,7 +24,6 @@
             name="nama"
             required
             minlength="3"
-            value="Death Stranding"
             class="w-full rounded-md border border-gray-300 dark:border-slate-600 px-3 py-2 dark:bg-slate-800 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
           />
         </div>
@@ -140,7 +40,7 @@
               class="w-full rounded-md border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
             >
               <option value="">Pilih platform</option>
-              <option value="PS4" selected>PS4</option>
+              <option value="PS4">PS4</option>
               <option value="Nintendo Switch">Nintendo Switch</option>
             </select>
           </div>
@@ -154,7 +54,7 @@
               required
               class="w-full rounded-md border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
             >
-              <option value="Baru" selected>Baru</option>
+              <option value="Baru">Baru</option>
               <option value="Bekas">Bekas</option>
             </select>
           </div>
@@ -172,7 +72,6 @@
               min="0"
               step="1000"
               required
-              value="260000"
               aria-describedby="hint-harga"
               class="w-full rounded-md border border-gray-300 dark:border-slate-600 px-3 py-2 dark:bg-slate-800 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
             />
@@ -194,7 +93,6 @@
               min="0"
               step="1"
               required
-              value="5"
               class="w-full rounded-md border border-gray-300 dark:border-slate-600 px-3 py-2 dark:bg-slate-800 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
             />
           </div>
@@ -208,7 +106,6 @@
             type="text"
             id="genre"
             name="genre"
-            value="Action-adventure"
             class="w-full rounded-md border border-gray-300 dark:border-slate-600 px-3 py-2 dark:bg-slate-800 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
           />
         </div>
@@ -222,34 +119,21 @@
             name="deskripsi"
             rows="4"
             class="w-full rounded-md border border-gray-300 dark:border-slate-600 px-3 py-2 dark:bg-slate-800 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
-          >
-Game Death Stranding edisi fisik untuk PS4, kondisi baru.</textarea
-          >
+          ></textarea>
         </div>
 
         <div>
           <label for="gambar" class="mb-1 block text-sm font-semibold"
             >Gambar Sampul</label
           >
-          <img
-            src="../assets/img/PS4/Death_Stranding/DS_front_cover.jpg"
-            alt="Sampul Death Stranding saat ini"
-            class="mb-2 h-28 w-auto rounded-md border border-gray-200 dark:border-slate-700"
-          />
           <input
             type="file"
             id="gambar"
             name="gambar"
             accept="image/*"
-            aria-describedby="hint-gambar"
+            required
             class="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-merah file:px-4 file:py-2 file:text-white hover:file:bg-merah-tua"
           />
-          <p
-            id="hint-gambar"
-            class="mt-1 text-xs text-gray-600 dark:text-slate-300"
-          >
-            Kosongkan jika tidak ingin mengganti gambar.
-          </p>
         </div>
 
         <div class="flex flex-wrap gap-3 pt-2">
@@ -257,16 +141,15 @@ Game Death Stranding edisi fisik untuk PS4, kondisi baru.</textarea
             type="submit"
             class="rounded-full bg-merah px-6 py-2 font-semibold text-white transition hover:bg-merah-tua"
           >
-            Simpan Perubahan
+            Simpan Produk
           </button>
           <a
-            href="produk.html"
+            href="produk.php"
             class="rounded-full border border-gray-300 dark:border-slate-600 px-6 py-2 transition hover:bg-gray-100 dark:hover:bg-slate-800"
             >Batal</a
           >
         </div>
       </form>
     </main>
-    <script src="../assets/js/main.js"></script>
-  </body>
-</html>
+    
+ <?php require "../includes/footer-admin.php"; ?>
