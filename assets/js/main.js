@@ -237,12 +237,12 @@ function initFormDemo() {
   });
 }
 
-// ===== 10. Search, filter, sort (kartu dibuat PHP) =====
+// ===== 10. Search dan sort (filter kategori ditangani PHP/PDO) =====
 function perbarui() {
   const wadah = document.querySelector("#daftar-produk");
+  if (!wadah) return;
+
   const kata = document.querySelector("#cari").value.toLowerCase();
-  const kategori = document.querySelector('[data-filter][aria-pressed="true"]')
-    .dataset.filter;
   const pilihan = document.querySelector("#urutkan").value;
 
   const kartu = [...wadah.querySelectorAll("article")];
@@ -254,9 +254,7 @@ function perbarui() {
 
   let jumlah = 0;
   kartu.forEach((k) => {
-    const cocok =
-      k.dataset.nama.toLowerCase().includes(kata) &&
-      (kategori === "Semua" || k.dataset.kategori === kategori);
+    const cocok = k.dataset.nama.toLowerCase().includes(kata);
     k.classList.toggle("hidden", !cocok);
     if (cocok) jumlah++;
     wadah.appendChild(k); // susun ulang sesuai urutan
@@ -276,16 +274,6 @@ function initSearch() {
     .addEventListener("submit", (e) => e.preventDefault());
 }
 
-function initFilter() {
-  const semuaTombol = document.querySelectorAll("[data-filter]");
-  semuaTombol.forEach((tombol) => {
-    tombol.addEventListener("click", () => {
-      semuaTombol.forEach((t) => t.setAttribute("aria-pressed", t === tombol));
-      perbarui();
-    });
-  });
-}
-
 function initSort() {
   const pilih = document.querySelector("#urutkan");
   if (pilih) pilih.addEventListener("change", perbarui);
@@ -301,5 +289,4 @@ jalankanAman("hapus produk", initHapusProduk);
 jalankanAman("galeri produk", initGaleri);
 jalankanAman("form demo", initFormDemo);
 jalankanAman("search", initSearch);
-jalankanAman("filter", initFilter);
 jalankanAman("sort", initSort);
