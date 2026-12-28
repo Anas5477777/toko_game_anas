@@ -52,7 +52,7 @@
         
        <div id="daftar-produk" class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
   <?php foreach ($produk as $urut => $p): ?>
-    <?php $link = "detail/detail-" . $p["detail"] . ".php"; ?>
+    <?php $link = "detail/detail.php?id=" . $p["id"]; ?>
     <article data-urut="<?= $urut ?>" data-nama="<?= $p["nama"] ?>" data-kategori="<?= $p["kategori"] ?>" data-harga="<?= $p["harga"] ?>"
       class="relative flex flex-col rounded-lg border border-gray-200 bg-white p-3 shadow-sm transition duration-500 hover:-translate-y-2 hover:shadow-md hover:bg-gray-100 dark:border-slate-700 dark:bg-slate-900">
       <?php if ($p["terlaris"]): ?>

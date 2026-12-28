@@ -1,4 +1,6 @@
 <?php
+  require_once "includes/functions.php";
+  require_once "includes/data-produk.php";
   $judul = "Beranda";
   $halaman_aktif = "index";
   $base = "";
@@ -10,17 +12,20 @@
         <h2 class="mb-5 text-2xl font-bold">Game Terlaris</h2>
 
         <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+      <?php foreach ($produk as $p ): ?>
+        <?php if ($p["terlaris"]): ?>
+          <?php $link = "detail/detail.php?id=" . $p["id"]; ?>
           <article
             class="flex flex-col rounded-lg border border-gray-200 bg-white p-3 shadow-sm transition duration-500 hover:-translate-y-2 hover:shadow-md hover:bg-gray-100 dark:border-slate-700 dark:bg-slate-900"
           >
             <a
-              href="detail/detail-reddeadredemption2.php"
+              href="<?= $link ?>"
               data-galeri
               aria-haspopup="dialog"
             >
               <img
-                src="assets/img/PS4/Red_Dead_Redemtion_2/RDR2_front_cover.jpg"
-                alt="Red Dead Redemption 2"
+                src="assets/img/<?= $p["gambar"] ?>"
+                alt="<?= $p["nama"] ?>"
                 width="200"
                 height="200"
                 class="mx-auto h-48 w-full rounded-md object-contain sm:h-60"
@@ -30,65 +35,29 @@
               class="mb-2 mt-3 text-sm font-semibold leading-snug sm:text-base"
             >
               <a
-                href="detail/detail-reddeadredemption2.php"
+                href="<?= $link ?>"
                 class="hover:text-merah hover:underline"
-                >Red Dead Redemption 2</a
+                ><?= $p["nama"] ?></a
               >
             </h3>
             <p
               class="mb-2 w-fit rounded-full border border-gray-300 px-3 py-0.5 text-xs font-semibold text-gray-500 dark:border-slate-600 dark:text-slate-400"
             >
-              PS4
+              <?= $p["kategori"] ?>
             </p>
             <p class="mb-3 font-bold text-merah dark:text-green-400">
-              Rp. 320.000
+              <?= formatRupiah($p["harga"]) ?>
             </p>
             <a
-              href="detail/detail-reddeadredemption2.php"
+              href="<?= $link ?>"
               class="mt-auto rounded-full bg-merah py-2 text-center text-white transition hover:bg-merah-tua"
               >Lihat Detail</a
             >
           </article>
+       <?php endif; ?>
+      <?php endforeach; ?>
 
-          <article
-            class="flex flex-col rounded-lg border border-gray-200 bg-white p-3 shadow-sm transition duration-500 hover:-translate-y-2 hover:shadow-md hover:bg-gray-100 dark:border-slate-700 dark:bg-slate-900"
-          >
-            <a
-              href="detail/detail-zeldabreathofthewild.php"
-              data-galeri
-              aria-haspopup="dialog"
-            >
-              <img
-                src="assets/img/NS1/Zelda_BOTW/ZeldaBOTW_front_cover.jpg"
-                alt="The Legend Of Zelda: Breath Of The Wild"
-                width="200"
-                height="200"
-                class="mx-auto h-48 w-full rounded-md object-contain sm:h-60"
-              />
-            </a>
-            <h3
-              class="mb-2 mt-3 text-sm font-semibold leading-snug sm:text-base"
-            >
-              <a
-                href="detail/detail-zeldabreathofthewild.php"
-                class="hover:text-merah hover:underline"
-                >The Legend Of Zelda: Breath Of The Wild</a
-              >
-            </h3>
-            <p
-              class="mb-2 w-fit rounded-full border border-gray-300 px-3 py-0.5 text-xs font-semibold text-gray-500 dark:border-slate-600 dark:text-slate-400"
-            >
-              Nintendo Switch
-            </p>
-            <p class="mb-3 font-bold text-merah dark:text-green-400">
-              Rp. 540.000
-            </p>
-            <a
-              href="detail/detail-zeldabreathofthewild.php"
-              class="mt-auto rounded-full bg-merah py-2 text-center text-white transition hover:bg-merah-tua"
-              >Lihat Detail</a
-            >
-          </article>
+          
         </div>
       </section>
 

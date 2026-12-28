@@ -9,3 +9,12 @@ function singkatDeskripsi($teks, $panjang) {
     } 
     return substr($teks, 0, $panjang) . "...";
 }
+
+function tentukanStatusStok($stok) {
+    if ($stok == 0) {
+        return "Habis";
+    } elseif ($stok < 5) {
+        return "Menipis";
+    }
+    return "Tersedia";
+}

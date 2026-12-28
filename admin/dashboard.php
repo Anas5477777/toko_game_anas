@@ -1,6 +1,26 @@
 <?php
+ require_once "../includes/functions.php";
+ require_once "../includes/data-produk.php";
  $judul = "Dashboard";
  $halaman_aktif = "dashboard";
+
+ $total_produk = count($produk);
+ $total_tersedia = 0;
+ $total_menipis = 0;
+ $total_habis = 0;
+
+ foreach ($produk as $p) {
+   $status = tentukanStatusStok($p["stok"]);
+   if ($status === "Tersedia") {
+     $total_tersedia++;
+   } elseif ($status === "Menipis") {
+     $total_menipis++;
+   } else {
+     $total_habis++;
+   }
+ }
+
+
  require "../includes/header-admin.php";
 ?>
   
@@ -27,7 +47,7 @@
               <p class="text-sm text-gray-600 dark:text-slate-300">
                 Total Produk
               </p>
-              <p class="text-2xl font-bold">6</p>
+              <p class="text-2xl font-bold"><?= $total_produk ?></p>
             </div>
           </article>
 
@@ -42,7 +62,7 @@
             </div>
             <div>
               <p class="text-sm text-gray-600 dark:text-slate-300">Tersedia</p>
-              <p class="text-2xl font-bold">3</p>
+              <p class="text-2xl font-bold"><?= $total_tersedia ?></p>
             </div>
           </article>
 
@@ -59,7 +79,7 @@
               <p class="text-sm text-gray-600 dark:text-slate-300">
                 Stok Menipis
               </p>
-              <p class="text-2xl font-bold">2</p>
+              <p class="text-2xl font-bold"><?= $total_menipis ?></p>
             </div>
           </article>
 
@@ -74,7 +94,7 @@
             </div>
             <div>
               <p class="text-sm text-gray-600 dark:text-slate-300">Habis</p>
-              <p class="text-2xl font-bold">1</p>
+              <p class="text-2xl font-bold"><?= $total_habis ?></p>
             </div>
           </article>
         </div>

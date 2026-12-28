@@ -1,4 +1,6 @@
 <?php
+ require_once "../includes/functions.php";
+ require_once "../includes/data-produk.php";
  $judul = "Produk";
  $halaman_aktif = "produk";
  require "../includes/header-admin.php";
@@ -39,31 +41,38 @@
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-200 dark:divide-slate-700">
+          <?php foreach ($produk as $p): ?>
+             <?php
+               $status = tentukanStatusStok($p["stok"]);
+               $warna = [
+                 "Tersedia" => "bg-green-100 text-green-800",
+                 "Menipis"  => "bg-yellow-100 text-yellow-800",
+                 "Habis"    => "bg-red-100 text-red-800",
+              ];
+            ?>  
+
             <tr>
               <th scope="row" class="px-4 py-3 text-left font-semibold">
-                Metal Gear Solid 5: The Phantom Pain
+                <?= $p["nama"] ?>
               </th>
-              <td class="px-4 py-3">PS4</td>
-              <td class="px-4 py-3 text-right">Rp. 250.000</td>
-              <td class="px-4 py-3 text-right">5</td>
+              <td class="px-4 py-3"><?= $p["kategori"]?></td>
+              <td class="px-4 py-3 text-right"><?= formatRupiah($p["harga"]) ?></td>
+              <td class="px-4 py-3 text-right"><?= $p["stok"] ?></td>
               <td class="px-4 py-3">
-                <span
-                  class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800"
-                  >Tersedia</span
-                >
+                <span class="rounded-full px-3 py-1 text-xs font-semibold <?= $warna[$status] ?>"><?= $status ?></span>
               </td>
               <td class="px-4 py-3">
                 <div class="flex gap-2">
                   <a
                     href="edit-produk.php"
-                    aria-label="Edit Metal Gear Solid 5: The Phantom Pain"
+                    aria-label="Edit <?= $p["nama"] ?>"
                     class="rounded-md border border-gray-300 dark:border-slate-600 px-3 py-1 text-xs font-semibold transition hover:bg-gray-100 dark:hover:bg-slate-800"
                     >Edit</a
                   >
                   <button
                     type="button"
                     data-aksi="hapus"
-                    aria-label="Hapus Metal Gear Solid 5: The Phantom Pain"
+                    aria-label="Hapus <?= $p["nama"] ?>"
                     class="rounded-md border border-red-300 px-3 py-1 text-xs font-semibold text-red-700 dark:text-red-300 transition hover:bg-red-50 dark:hover:bg-slate-800"
                   >
                     Hapus
@@ -71,166 +80,9 @@
                 </div>
               </td>
             </tr>
-            <tr>
-              <th scope="row" class="px-4 py-3 text-left font-semibold">
-                Death Stranding
-              </th>
-              <td class="px-4 py-3">PS4</td>
-              <td class="px-4 py-3 text-right">Rp. 260.000</td>
-              <td class="px-4 py-3 text-right">5</td>
-              <td class="px-4 py-3">
-                <span
-                  class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800"
-                  >Tersedia</span
-                >
-              </td>
-              <td class="px-4 py-3">
-                <div class="flex gap-2">
-                  <a
-                    href="edit-produk.php"
-                    aria-label="Edit Death Stranding"
-                    class="rounded-md border border-gray-300 dark:border-slate-600 px-3 py-1 text-xs font-semibold transition hover:bg-gray-100 dark:hover:bg-slate-800"
-                    >Edit</a
-                  >
-                  <button
-                    type="button"
-                    data-aksi="hapus"
-                    aria-label="Hapus Death Stranding"
-                    class="rounded-md border border-red-300 px-3 py-1 text-xs font-semibold text-red-700 dark:text-red-300 transition hover:bg-red-50 dark:hover:bg-slate-800"
-                  >
-                    Hapus
-                  </button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row" class="px-4 py-3 text-left font-semibold">
-                Red Dead Redemption 2
-              </th>
-              <td class="px-4 py-3">PS4</td>
-              <td class="px-4 py-3 text-right">Rp. 320.000</td>
-              <td class="px-4 py-3 text-right">0</td>
-              <td class="px-4 py-3">
-                <span
-                  class="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-800"
-                  >Habis</span
-                >
-              </td>
-              <td class="px-4 py-3">
-                <div class="flex gap-2">
-                  <a
-                    href="edit-produk.php"
-                    aria-label="Edit Red Dead Redemption 2"
-                    class="rounded-md border border-gray-300 dark:border-slate-600 px-3 py-1 text-xs font-semibold transition hover:bg-gray-100 dark:hover:bg-slate-800"
-                    >Edit</a
-                  >
-                  <button
-                    type="button"
-                    data-aksi="hapus"
-                    aria-label="Hapus Red Dead Redemption 2"
-                    class="rounded-md border border-red-300 px-3 py-1 text-xs font-semibold text-red-700 dark:text-red-300 transition hover:bg-red-50 dark:hover:bg-slate-800"
-                  >
-                    Hapus
-                  </button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row" class="px-4 py-3 text-left font-semibold">
-                Ghost Of Tsushima
-              </th>
-              <td class="px-4 py-3">PS4</td>
-              <td class="px-4 py-3 text-right">Rp. 360.000</td>
-              <td class="px-4 py-3 text-right">10</td>
-              <td class="px-4 py-3">
-                <span
-                  class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800"
-                  >Tersedia</span
-                >
-              </td>
-              <td class="px-4 py-3">
-                <div class="flex gap-2">
-                  <a
-                    href="edit-produk.php"
-                    aria-label="Edit Ghost Of Tsushima"
-                    class="rounded-md border border-gray-300 dark:border-slate-600 px-3 py-1 text-xs font-semibold transition hover:bg-gray-100 dark:hover:bg-slate-800"
-                    >Edit</a
-                  >
-                  <button
-                    type="button"
-                    data-aksi="hapus"
-                    aria-label="Hapus Ghost Of Tsushima"
-                    class="rounded-md border border-red-300 px-3 py-1 text-xs font-semibold text-red-700 dark:text-red-300 transition hover:bg-red-50 dark:hover:bg-slate-800"
-                  >
-                    Hapus
-                  </button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row" class="px-4 py-3 text-left font-semibold">
-                Grand Theft Auto 5
-              </th>
-              <td class="px-4 py-3">PS4</td>
-              <td class="px-4 py-3 text-right">Rp. 270.000</td>
-              <td class="px-4 py-3 text-right">3</td>
-              <td class="px-4 py-3">
-                <span
-                  class="rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-800"
-                  >Menipis</span
-                >
-              </td>
-              <td class="px-4 py-3">
-                <div class="flex gap-2">
-                  <a
-                    href="edit-produk.php"
-                    aria-label="Edit Grand Theft Auto 5"
-                    class="rounded-md border border-gray-300 dark:border-slate-600 px-3 py-1 text-xs font-semibold transition hover:bg-gray-100 dark:hover:bg-slate-800"
-                    >Edit</a
-                  >
-                  <button
-                    type="button"
-                    data-aksi="hapus"
-                    aria-label="Hapus Grand Theft Auto 5"
-                    class="rounded-md border border-red-300 px-3 py-1 text-xs font-semibold text-red-700 dark:text-red-300 transition hover:bg-red-50 dark:hover:bg-slate-800"
-                  >
-                    Hapus
-                  </button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row" class="px-4 py-3 text-left font-semibold">
-                The Legend Of Zelda: Breath Of The Wild
-              </th>
-              <td class="px-4 py-3">Nintendo Switch</td>
-              <td class="px-4 py-3 text-right">Rp. 540.000</td>
-              <td class="px-4 py-3 text-right">1</td>
-              <td class="px-4 py-3">
-                <span
-                  class="rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-800"
-                  >Menipis</span
-                >
-              </td>
-              <td class="px-4 py-3">
-                <div class="flex gap-2">
-                  <a
-                    href="edit-produk.php"
-                    aria-label="Edit The Legend Of Zelda: Breath Of The Wild"
-                    class="rounded-md border border-gray-300 dark:border-slate-600 px-3 py-1 text-xs font-semibold transition hover:bg-gray-100 dark:hover:bg-slate-800"
-                    >Edit</a
-                  >
-                  <button
-                    type="button"
-                    data-aksi="hapus"
-                    aria-label="Hapus The Legend Of Zelda: Breath Of The Wild"
-                    class="rounded-md border border-red-300 px-3 py-1 text-xs font-semibold text-red-700 dark:text-red-300 transition hover:bg-red-50 dark:hover:bg-slate-800"
-                  >
-                    Hapus
-                  </button>
-                </div>
-              </td>
-            </tr>
+          <?php endforeach; ?>
+            
+          
           </tbody>
         </table>
       </div>

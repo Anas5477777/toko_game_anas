@@ -1,11 +1,28 @@
 <?php
-  $judul = "Grand Theft Auto 5";
+  require_once "../includes/koneksi.php";
+  require_once "../includes/functions.php";
+
+  $id = (int) ($_GET["id"] ?? 0);
+
+  $stmt = $pdo->prepare("SELECT * FROM produk WHERE id = ?");
+  $stmt->execute([$id]);
+  $p = $stmt->fetch(PDO::FETCH_ASSOC);
+
+  $judul = $p ? $p["nama"] : "Produk tidak ditemukan";
   $halaman_aktif = "detail";
   $base = "../";
   require "../includes/header.php";
-?>
 
-    <main id="konten-utama" class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+  if (!$p) {
+    echo '<main id="konten-utama" class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">';
+    echo '<p class="mb-4">Produk tidak ditemukan.</p>';
+    echo '<a href="../katalog.php" class="text-merah underline dark:text-red-300">Kembali ke Katalog</a>';
+    echo '</main>';
+    require "../includes/footer.php";
+    exit;
+  }
+?>
+  <main id="konten-utama" class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
       <!--Breadcrumb mulai-->
       <nav aria-label="Breadcrumb" class="mb-6 text-sm">
         <ol
@@ -29,7 +46,7 @@
             aria-current="page"
             class="font-semibold text-gray-800 dark:text-slate-100"
           >
-            Grand Theft Auto 5
+            <?= $p["nama"] ?>
           </li>
         </ol>
       </nav>
@@ -40,9 +57,12 @@
         <div
           class="relative rounded-lg border border-gray-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900"
         >
+        <?php if ($p["terlaris"]): ?>
+  <span class="absolute left-3 top-3 rounded-full bg-merah/90 px-3 py-1 text-xs font-semibold text-white">Terlaris</span>
+<?php endif; ?>
           <img
-            src="../assets/img/PS4/GTA_5/GTAV_Front_Cover.jpg"
-            alt="Grand Theft Auto 5"
+            src="../assets/img/<?= $p["gambar"] ?>"
+            alt="<?= $p["nama"] ?>"
             class="mx-auto h-80 w-auto rounded-md object-contain md:h-96"
           />
         </div>
@@ -52,11 +72,11 @@
           <p
             class="mb-2 w-fit rounded-full border border-gray-300 px-3 py-0.5 text-xs font-semibold text-gray-500 dark:border-slate-600 dark:text-slate-400"
           >
-            PS4
+            <?= $p["kategori"] ?>
           </p>
-          <h2 class="text-3xl font-bold leading-tight">Grand Theft Auto 5</h2>
+          <h2 class="text-3xl font-bold leading-tight"><?= $p["nama"] ?></h2>
           <p class="mt-2 text-2xl font-bold text-merah dark:text-green-400">
-            Rp. 270.000
+            <?= formatRupiah($p["harga"]) ?>
           </p>
 
           <dl
@@ -64,25 +84,25 @@
           >
             <div class="flex justify-between py-2">
               <dt class="text-gray-500 dark:text-slate-400">Platform</dt>
-              <dd class="font-semibold">PS4</dd>
+              <dd class="font-semibold"><?= $p["kategori"] ?></dd>
             </div>
             <div class="flex justify-between py-2">
               <dt class="text-gray-500 dark:text-slate-400">Pengembang</dt>
-              <dd class="font-semibold">Rockstar Games</dd>
+              <dd class="font-semibold"><?= $p["pengembang"] ?></dd>
             </div>
             <div class="flex justify-between py-2">
               <dt class="text-gray-500 dark:text-slate-400">Genre</dt>
-              <dd class="font-semibold">Action-adventure</dd>
+              <dd class="font-semibold"><?= $p["genre"] ?></dd>
             </div>
             <div class="flex justify-between py-2">
               <dt class="text-gray-500 dark:text-slate-400">Kondisi</dt>
-              <dd class="font-semibold">Baru</dd>
+              <dd class="font-semibold"><?= $p["kondisi"] ?></dd>
             </div>
           </dl>
 
           <div class="mt-6 flex flex-col gap-3 sm:flex-row">
             <a
-              href="https://wa.me/6289635985485?text=Halo%20Toko%20Game%20Anas%2C%20saya%20mau%20pesan%20Grand%20Theft%20Auto%205"
+              href="https://wa.me/6289635985485?text=<?= rawurlencode("Halo Toko Game Anas, saya mau pesan " . $p["nama"]) ?>"
               target="_blank"
               rel="noopener"
               class="rounded-full bg-merah px-6 py-3 text-center font-semibold text-white transition hover:bg-merah-tua"
@@ -186,4 +206,4 @@
       </section>
     </main>
 
-   <?php require "../includes/footer.php"; ?>
+    <?php require "../includes/footer.php" ?>
