@@ -165,32 +165,27 @@ function initTab() {
 function initHapusProduk() {
   const modal = document.querySelector("#modal-hapus");
   const tombolKonfirmasi = document.querySelector("#konfirmasi-hapus");
-  const semuaHapus = document.querySelectorAll('[data-aksi="hapus"]');
-  if (!modal || !tombolKonfirmasi || semuaHapus.length === 0) return;
+  if (!modal || !tombolKonfirmasi) return;
 
   const slotNama = modal.querySelector('[data-isi="nama"]');
-  const status = document.querySelector("#status-hapus");
-  let barisDipilih = null;
-  let namaDipilih = "";
+  let idDipilih = null;
 
-  semuaHapus.forEach((tombol) => {
+  document.querySelectorAll('[data-aksi="hapus"]').forEach((tombol) => {
     tombol.addEventListener("click", () => {
-      barisDipilih = tombol.closest("tr");
-      namaDipilih = barisDipilih.querySelector("th").textContent.trim();
-      slotNama.textContent = namaDipilih; // textContent: aman dari XSS
+      idDipilih = tombol.dataset.id;
+      slotNama.textContent = tombol
+        .closest("tr")
+        .querySelector("th")
+        .textContent.trim();
       bukaModal(modal, tombol);
     });
   });
 
   tombolKonfirmasi.addEventListener("click", () => {
-    tutupModal();
-    if (!barisDipilih) return;
-
-    barisDipilih.remove();
-    if (status) {
-      status.textContent = `"${namaDipilih}" dihapus dari tampilan (belum tersimpan, menunggu PHP dan database).`;
+    if (idDipilih) {
+      window.location.href =
+        "hapus-produk.php?id=" + encodeURIComponent(idDipilih);
     }
-    barisDipilih = null;
   });
 }
 

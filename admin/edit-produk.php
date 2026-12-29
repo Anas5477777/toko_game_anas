@@ -1,17 +1,71 @@
 <?php
- $judul = "Edit Produk";
- $halaman_aktif = "produk";
- require "../includes/header-admin.php";
-?>
+require_once "../includes/koneksi.php";
+$error = [];
+$id = (int) ($_GET["id"] ?? 0);
 
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $nama       = trim($_POST["nama"] ?? "");
+    $kategori   = $_POST["platform"] ?? "";
+    $harga      = $_POST["harga"] ?? "";
+    $stok       = $_POST["stok"] ?? "";
+    $kondisi    = $_POST["kondisi"] ?? "";
+    $genre      = trim($_POST["genre"] ?? "");
+    $pengembang = trim($_POST["pengembang"] ?? "");
+    $deskripsi  = trim($_POST["deskripsi"] ?? "");
+
+    if (strlen($nama) < 3 || strlen($nama) > 100) $error[] = "Nama harus 3-100 karakter.";
+    if ($kategori !== "PS4" && $kategori !== "Nintendo Switch") $error[] = "Platform tidak valid.";
+    if (!is_numeric($harga) || $harga < 0) $error[] = "Harga harus angka, minimal 0.";
+    if (!is_numeric($stok) || $stok < 0) $error[] = "Stok harus angka, minimal 0.";
+    if ($kondisi !== "Baru" && $kondisi !== "Bekas") $error[] = "Kondisi tidak valid.";
+
+    $gambar = null; // null berarti gambar lama dipakai
+    $file = $_FILES["gambar"] ?? null;
+    if ($file && $file["error"] !== UPLOAD_ERR_NO_FILE) {
+        $ekstensi = strtolower(pathinfo($file["name"], PATHINFO_EXTENSION));
+        if ($file["error"] !== UPLOAD_ERR_OK || !in_array($ekstensi, ["jpg", "jpeg", "png", "webp"]) || !getimagesize($file["tmp_name"])) {
+            $error[] = "File harus gambar JPG, PNG, atau WEBP.";
+        } elseif (count($error) === 0) {
+            if (!is_dir("../assets/img/upload")) mkdir("../assets/img/upload", 0777, true);
+            $gambar = "upload/" . uniqid() . "." . $ekstensi;
+            if (!move_uploaded_file($file["tmp_name"], "../assets/img/" . $gambar)) $error[] = "Gambar gagal disimpan.";
+        }
+    }
+
+    if (count($error) === 0) {
+        $stmt = $pdo->prepare("UPDATE produk SET nama = ?, kategori = ?, harga = ?, stok = ?, kondisi = ?, genre = ?, pengembang = ?, deskripsi = ?, gambar = COALESCE(?, gambar) WHERE id = ?");
+        $stmt->execute([$nama, $kategori, $harga, $stok, $kondisi, $genre, $pengembang, $deskripsi, $gambar, $id]);
+        header("Location: produk.php?sukses=ubah");
+        exit;
+    }
+}
+
+$stmt = $pdo->prepare("SELECT * FROM produk WHERE id = ?");
+$stmt->execute([$id]);
+$p = $stmt->fetch(PDO::FETCH_ASSOC);
+if (!$p) {
+    header("Location: produk.php");
+    exit;
+}
+
+$judul = "Edit Produk";
+$halaman_aktif = "produk";
+require "../includes/header-admin.php";
+?>
     <main id="konten-utama" class="min-w-0 flex-1 p-4 md:p-8">
       <h1 class="text-2xl font-bold">Edit Produk</h1>
       <p class="mt-1 text-sm text-gray-600 dark:text-slate-300">
-        Mengubah data: Death Stranding
+        Mengubah data: <?= htmlspecialchars($p["nama"]) ?>
       </p>
+      
+      <?php foreach ($error as $e): ?>
+  <p class="mt-3 text-sm font-semibold text-red-700 dark:text-red-300"><?= $e ?></p>
+<?php endforeach; ?>
 
       <form
-        action="produk.php"
+        action="edit-produk.php?id=<?= $id ?>"
+        method="post"
+        enctype="multipart/form-data"
         class="mt-6 max-w-2xl space-y-4 rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-sm"
       >
         <div>
@@ -24,7 +78,7 @@
             name="nama"
             required
             minlength="3"
-            value="Death Stranding"
+            value="<?= htmlspecialchars($p["nama"]) ?>"
             class="w-full rounded-md border border-gray-300 dark:border-slate-600 px-3 py-2 dark:bg-slate-800 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
           />
         </div>
@@ -41,8 +95,8 @@
               class="w-full rounded-md border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
             >
               <option value="">Pilih platform</option>
-              <option value="PS4" selected>PS4</option>
-              <option value="Nintendo Switch">Nintendo Switch</option>
+              <option value="PS4" <?= $p["kategori"] === "PS4" ? "selected" : "" ?>>PS4</option>
+              <option value="Nintendo Switch" <?= $p["kategori"] === "Nintendo Switch" ? "selected" : "" ?>>Nintendo Switch</option>
             </select>
           </div>
           <div>
@@ -55,8 +109,8 @@
               required
               class="w-full rounded-md border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
             >
-              <option value="Baru" selected>Baru</option>
-              <option value="Bekas">Bekas</option>
+              <option value="Baru" <?= $p["kondisi"] === "Baru" ? "selected" : "" ?>>Baru</option>
+              <option value="Bekas" <?= $p["kondisi"] === "Bekas" ? "selected" : "" ?>>Bekas</option>
             </select>
           </div>
         </div>
@@ -73,7 +127,7 @@
               min="0"
               step="1000"
               required
-              value="260000"
+              value="<?= $p["harga"] ?>"
               aria-describedby="hint-harga"
               class="w-full rounded-md border border-gray-300 dark:border-slate-600 px-3 py-2 dark:bg-slate-800 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
             />
@@ -95,7 +149,7 @@
               min="0"
               step="1"
               required
-              value="5"
+              value="<?= $p["stok"] ?>"
               class="w-full rounded-md border border-gray-300 dark:border-slate-600 px-3 py-2 dark:bg-slate-800 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
             />
           </div>
@@ -109,10 +163,24 @@
             type="text"
             id="genre"
             name="genre"
-            value="Action-adventure"
+            value="<?= htmlspecialchars($p["genre"]) ?>"
             class="w-full rounded-md border border-gray-300 dark:border-slate-600 px-3 py-2 dark:bg-slate-800 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
           />
         </div>
+
+          <div>
+          <label for="pengembang" class="mb-1 block text-sm font-semibold"
+            >pengembang</label
+          >
+          <input
+            type="text"
+            id="pengembang"
+            name="pengembang"
+            value="<?= htmlspecialchars($p["pengembang"] ?? "") ?>"
+            class="w-full rounded-md border border-gray-300 dark:border-slate-600 px-3 py-2 dark:bg-slate-800 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
+          />
+        </div>
+
 
         <div>
           <label for="deskripsi" class="mb-1 block text-sm font-semibold"
@@ -123,8 +191,7 @@
             name="deskripsi"
             rows="4"
             class="w-full rounded-md border border-gray-300 dark:border-slate-600 px-3 py-2 dark:bg-slate-800 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
-          >
-Game Death Stranding edisi fisik untuk PS4, kondisi baru.</textarea
+          ><?= htmlspecialchars($p["deskripsi"]) ?></textarea
           >
         </div>
 
@@ -133,8 +200,8 @@ Game Death Stranding edisi fisik untuk PS4, kondisi baru.</textarea
             >Gambar Sampul</label
           >
           <img
-            src="../assets/img/PS4/Death_Stranding/DS_front_cover.jpg"
-            alt="Sampul Death Stranding saat ini"
+            src="../assets/img/<?= htmlspecialchars($p["gambar"]) ?>"
+            alt="Sampul saat ini"
             class="mb-2 h-28 w-auto rounded-md border border-gray-200 dark:border-slate-700"
           />
           <input

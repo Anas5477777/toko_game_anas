@@ -19,6 +19,15 @@
           >Tambah Produk</a
         >
       </div>
+      
+      <?php
+        $pesan = ["tambah" => "Produk berhasil ditambahkan.", "ubah" => "Produk berhasil diubah.", "hapus" => "Produk berhasil dihapus"];
+        $sukses = $_GET["sukses"] ?? "";        
+        ?>
+        <?php if (isset($pesan[$sukses])): ?>
+          <p role="status" class="mt-4 rounded-md bg-green-100 px-4 py-3 text-sm font-semibold text-green-800"><?= $pesan[$sukses] ?></p>
+        <?php endif; ?>
+
       <div
         class="relative mt-6 overflow-x-auto rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm"
       >
@@ -64,7 +73,7 @@
               <td class="px-4 py-3">
                 <div class="flex gap-2">
                   <a
-                    href="edit-produk.php"
+                    href="edit-produk.php?id=<?= $p["id"] ?>"
                     aria-label="Edit <?= $p["nama"] ?>"
                     class="rounded-md border border-gray-300 dark:border-slate-600 px-3 py-1 text-xs font-semibold transition hover:bg-gray-100 dark:hover:bg-slate-800"
                     >Edit</a
@@ -72,6 +81,7 @@
                   <button
                     type="button"
                     data-aksi="hapus"
+                    data-id="<?= $p["id"] ?>"
                     aria-label="Hapus <?= $p["nama"] ?>"
                     class="rounded-md border border-red-300 px-3 py-1 text-xs font-semibold text-red-700 dark:text-red-300 transition hover:bg-red-50 dark:hover:bg-slate-800"
                   >

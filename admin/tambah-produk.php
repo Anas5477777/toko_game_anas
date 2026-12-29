@@ -1,4 +1,48 @@
 <?php
+require_once "../includes/koneksi.php";
+$error = [];
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $nama       = trim($_POST["nama"] ?? "");
+    $kategori   = $_POST["platform"] ?? "";
+    $harga      = $_POST["harga"] ?? "";
+    $stok       = $_POST["stok"] ?? "";
+    $kondisi    = $_POST["kondisi"] ?? "";
+    $genre      = trim($_POST["genre"] ?? "");
+    $pengembang = trim($_POST["pengembang"] ?? "");
+    $deskripsi  = trim($_POST["deskripsi"] ?? "");
+
+    if (strlen($nama) < 3 || strlen($nama) > 100) $error[] = "Nama harus 3-100 karakter.";
+    if ($kategori !== "PS4" && $kategori !== "Nintendo Switch") $error[] = "Platform tidak valid.";
+    if (!is_numeric($harga) || $harga < 0) $error[] = "Harga harus angka, minimal 0.";
+    if (!is_numeric($stok) || $stok < 0) $error[] = "Stok harus angka, minimal 0.";
+    if ($kondisi !== "Baru" && $kondisi !== "Bekas") $error[] = "Kondisi tidak valid.";
+
+    $file = $_FILES["gambar"] ?? null;
+    if (!$file || $file["error"] !== UPLOAD_ERR_OK) {
+        $error[] = "Gambar gagal diunggah.";
+    } else {
+        $ekstensi = strtolower(pathinfo($file["name"], PATHINFO_EXTENSION));
+        if (!in_array($ekstensi, ["jpg", "jpeg", "png", "webp"]) || !getimagesize($file["tmp_name"])) {
+            $error[] = "File harus gambar JPG, PNG, atau WEBP.";
+        }
+    }
+
+        if (count($error) === 0) {
+        $folder = "../assets/img/upload/";
+        if (!is_dir($folder)) mkdir($folder, 0777, true);
+        $gambar = "upload/" . uniqid() . "." . $ekstensi;
+
+        if (move_uploaded_file($file["tmp_name"], "../assets/img/" . $gambar)) {
+            $stmt = $pdo->prepare("INSERT INTO produk (nama, kategori, harga, gambar, detail, terlaris, deskripsi, stok, pengembang, genre, kondisi) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+            $stmt->execute([$nama, $kategori, $harga, $gambar, "", 0, $deskripsi, $stok, $pengembang, $genre, $kondisi]);
+            header("Location: produk.php?sukses=tambah");
+            exit;
+        }
+        $error[] = "Gambar gagal disimpan.";
+    }
+
+}
+
 $judul = "Tambah Produk";
 $halaman_aktif = "tambah-produk";
 require "../includes/header-admin.php";
@@ -10,8 +54,14 @@ require "../includes/header-admin.php";
         Isi data game yang akan dijual.
       </p>
 
+      <?php foreach ($error as $e): ?>
+  <p class="mt-3 text-sm font-semibold text-red-700 dark:text-red-300"><?= $e ?></p>
+<?php endforeach; ?>
+
       <form
-        action="produk.php"
+        action="tambah-produk.php"
+        method="post"
+        enctype="multipart/form-data"
         class="mt-6 max-w-2xl space-y-4 rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-sm"
       >
         <div>
@@ -106,6 +156,17 @@ require "../includes/header-admin.php";
             type="text"
             id="genre"
             name="genre"
+            class="w-full rounded-md border border-gray-300 dark:border-slate-600 px-3 py-2 dark:bg-slate-800 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
+          />
+        </div>
+        <div>
+          <label for="pengembang" class="mb-1 block text-sm font-semibold"
+            >pengembang</label
+          >
+          <input
+            type="text"
+            id="pengembang"
+            name="pengembang"
             class="w-full rounded-md border border-gray-300 dark:border-slate-600 px-3 py-2 dark:bg-slate-800 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
           />
         </div>
