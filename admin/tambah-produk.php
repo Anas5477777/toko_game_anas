@@ -16,6 +16,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (!is_numeric($harga) || $harga < 0) $error[] = "Harga harus angka, minimal 0.";
     if (!is_numeric($stok) || $stok < 0) $error[] = "Stok harus angka, minimal 0.";
     if ($kondisi !== "Baru" && $kondisi !== "Bekas") $error[] = "Kondisi tidak valid.";
+    
+    $stmt = $pdo->prepare("SELECT COUNT(*) FROM produk WHERE nama = ?");
+    $stmt->execute([$nama]);
+    if ($stmt->fetchColumn() > 0) {
+        $error[] = "Nama produk sudah dipakai, gunakan nama lain.";
+    }
 
     $file = $_FILES["gambar"] ?? null;
     if (!$file || $file["error"] !== UPLOAD_ERR_OK) {
