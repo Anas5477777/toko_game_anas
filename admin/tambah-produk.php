@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/includes/proteksi.php";
 require_once "../includes/koneksi.php";
 $error = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {

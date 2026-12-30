@@ -1,4 +1,5 @@
 <?php
+ require_once __DIR__ . "/includes/proteksi.php";
  require_once "../includes/functions.php";
  require_once "../includes/data-produk.php";
  $judul = "Produk";
@@ -62,9 +63,9 @@
 
             <tr>
               <th scope="row" class="px-4 py-3 text-left font-semibold">
-                <?= $p["nama"] ?>
+                <?= htmlspecialchars($p["nama"]) ?>
               </th>
-              <td class="px-4 py-3"><?= $p["kategori"]?></td>
+              <td class="px-4 py-3"><?= htmlspecialchars($p["kategori"]) ?></td>
               <td class="px-4 py-3 text-right"><?= formatRupiah($p["harga"]) ?></td>
               <td class="px-4 py-3 text-right"><?= $p["stok"] ?></td>
               <td class="px-4 py-3">
@@ -74,7 +75,7 @@
                 <div class="flex gap-2">
                   <a
                     href="edit-produk.php?id=<?= $p["id"] ?>"
-                    aria-label="Edit <?= $p["nama"] ?>"
+                    aria-label="Edit <?= htmlspecialchars($p["nama"]) ?>"
                     class="rounded-md border border-gray-300 dark:border-slate-600 px-3 py-1 text-xs font-semibold transition hover:bg-gray-100 dark:hover:bg-slate-800"
                     >Edit</a
                   >
@@ -82,7 +83,7 @@
                     type="button"
                     data-aksi="hapus"
                     data-id="<?= $p["id"] ?>"
-                    aria-label="Hapus <?= $p["nama"] ?>"
+                    aria-label="Hapus <?= htmlspecialchars($p["nama"]) ?>"
                     class="rounded-md border border-red-300 px-3 py-1 text-xs font-semibold text-red-700 dark:text-red-300 transition hover:bg-red-50 dark:hover:bg-slate-800"
                   >
                     Hapus

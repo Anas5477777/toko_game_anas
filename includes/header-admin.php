@@ -14,6 +14,7 @@
       <div class="px-4 py-4 md:py-6">
         <p class="text-lg font-bold">Admin</p>
         <p class="text-xs text-slate-300">Toko Game Anas</p>
+        <p class="mt-2 text-sm">Halo, <strong><?= htmlspecialchars($_SESSION["admin_username"] ?? "") ?></strong></p>
         <button
           type="button"
           data-tema-tombol
@@ -29,7 +30,7 @@
       <nav aria-label="Menu admin" class="px-2 pb-3 md:px-4 md:pb-6">
         <ul class="flex gap-1 overflow-x-auto md:flex-col">
   <?php
-  $menu = ["dashboard.php" => "Dashboard", "produk.php" => "Produk", "tambah-produk.php" => "Tambah Produk", "../index.php" => "Lihat Toko", "login.php" => "Keluar"];
+  $menu = ["dashboard.php" => "Dashboard", "produk.php" => "Produk", "tambah-produk.php" => "Tambah Produk", "../index.php" => "Lihat Toko", "logout.php" => "Keluar"];
   foreach ($menu as $file => $label):
       $aktif = $file === $halaman_aktif . ".php";
   ?>

@@ -24,8 +24,8 @@
               aria-haspopup="dialog"
             >
               <img
-                src="assets/img/<?= $p["gambar"] ?>"
-                alt="<?= $p["nama"] ?>"
+                src="assets/img/<?= htmlspecialchars($p["gambar"]) ?>"
+                alt="<?= htmlspecialchars($p["nama"])?>"
                 width="200"
                 height="200"
                 class="mx-auto h-48 w-full rounded-md object-contain sm:h-60"
@@ -37,13 +37,13 @@
               <a
                 href="<?= $link ?>"
                 class="hover:text-merah hover:underline"
-                ><?= $p["nama"] ?></a
+                ><?= htmlspecialchars($p["nama"]) ?></a
               >
             </h3>
             <p
               class="mb-2 w-fit rounded-full border border-gray-300 px-3 py-0.5 text-xs font-semibold text-gray-500 dark:border-slate-600 dark:text-slate-400"
             >
-              <?= $p["kategori"] ?>
+              <?= htmlspecialchars($p["kategori"]) ?>
             </p>
             <p class="mb-3 font-bold text-merah dark:text-green-400">
               <?= formatRupiah($p["harga"]) ?>

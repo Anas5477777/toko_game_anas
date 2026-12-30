@@ -1,4 +1,26 @@
 <?php
+session_start();
+require_once "../includes/koneksi.php";
+$error = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $username = trim($_POST["username"] ?? "");
+    $password = $_POST["password"] ?? "";
+
+    $stmt = $pdo->prepare("SELECT * FROM admin WHERE username = ?");
+    $stmt->execute([$username]);
+    $admin = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($admin && password_verify($password, $admin["password"])) {
+        session_regenerate_id(true);
+        $_SESSION["admin_id"] = $admin["id"];
+        $_SESSION["admin_username"] = $admin["username"];
+        header("Location: dashboard.php");
+        exit;
+    }
+    $error = "Username atau password salah.";
+}
+
 $judul = "Masuk";
 require "../includes/head-admin.php";
 ?>
@@ -15,14 +37,19 @@ require "../includes/head-admin.php";
         Toko Game Anas
       </p>
 
-      <form action="dashboard.php" class="mt-6 space-y-4">
+     <?php if ($error): ?>
+       <p class="mt-4 text-center text-sm font-semibold text-red-700 dark:text-red-300"><?= $error ?></p>
+     <?php endif; ?>
+
+      <form action="login.php" method="post" class="mt-6 space-y-4">
         <div>
-          <label for="email" class="mb-1 block text-sm font-semibold"
-            >Email</label
+          <label for="username" class="mb-1 block text-sm font-semibold"
+            >Username</label
           >
           <input
-            type="email"
-            id="email"
+            type="text"
+            id="username"
+            name="username"
             required
             autocomplete="username"
             class="w-full rounded-md border border-gray-300 dark:border-slate-600 px-3 py-2 dark:bg-slate-800 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
@@ -36,6 +63,7 @@ require "../includes/head-admin.php";
           <input
             type="password"
             id="password"
+            name="password"
             required
             autocomplete="current-password"
             class="w-full rounded-md border border-gray-300 dark:border-slate-600 px-3 py-2 dark:bg-slate-800 focus:border-merah focus:outline-none focus:ring-2 focus:ring-merah/30"
@@ -50,9 +78,7 @@ require "../includes/head-admin.php";
         </button>
       </form>
 
-      <p class="mt-4 text-center text-xs text-gray-600 dark:text-slate-300">
-        Validasi login sungguhan belum aktif.
-      </p>
+    
       <a
         href="../index.php"
         class="mt-3 block text-center text-sm hover:text-merah hover:underline"

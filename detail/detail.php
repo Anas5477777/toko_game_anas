@@ -46,7 +46,7 @@
             aria-current="page"
             class="font-semibold text-gray-800 dark:text-slate-100"
           >
-            <?= $p["nama"] ?>
+            <?= htmlspecialchars($p["nama"]) ?>
           </li>
         </ol>
       </nav>
@@ -61,8 +61,8 @@
   <span class="absolute left-3 top-3 rounded-full bg-merah/90 px-3 py-1 text-xs font-semibold text-white">Terlaris</span>
 <?php endif; ?>
           <img
-            src="../assets/img/<?= $p["gambar"] ?>"
-            alt="<?= $p["nama"] ?>"
+            src="../assets/img/<?= htmlspecialchars($p["gambar"]) ?>"
+            alt="<?= htmlspecialchars($p["nama"]) ?>"
             class="mx-auto h-80 w-auto rounded-md object-contain md:h-96"
           />
         </div>
@@ -72,9 +72,9 @@
           <p
             class="mb-2 w-fit rounded-full border border-gray-300 px-3 py-0.5 text-xs font-semibold text-gray-500 dark:border-slate-600 dark:text-slate-400"
           >
-            <?= $p["kategori"] ?>
+            <?= htmlspecialchars($p["kategori"]) ?>
           </p>
-          <h2 class="text-3xl font-bold leading-tight"><?= $p["nama"] ?></h2>
+          <h2 class="text-3xl font-bold leading-tight"><?= htmlspecialchars($p["nama"]) ?></h2>
           <p class="mt-2 text-2xl font-bold text-merah dark:text-green-400">
             <?= formatRupiah($p["harga"]) ?>
           </p>
@@ -84,19 +84,19 @@
           >
             <div class="flex justify-between py-2">
               <dt class="text-gray-500 dark:text-slate-400">Platform</dt>
-              <dd class="font-semibold"><?= $p["kategori"] ?></dd>
+              <dd class="font-semibold"><?= htmlspecialchars($p["kategori"]) ?></dd>
             </div>
             <div class="flex justify-between py-2">
               <dt class="text-gray-500 dark:text-slate-400">Pengembang</dt>
-              <dd class="font-semibold"><?= $p["pengembang"] ?></dd>
+              <dd class="font-semibold"><?= htmlspecialchars($p["pengembang"])?></dd>
             </div>
             <div class="flex justify-between py-2">
               <dt class="text-gray-500 dark:text-slate-400">Genre</dt>
-              <dd class="font-semibold"><?= $p["genre"] ?></dd>
+              <dd class="font-semibold"><?= htmlspecialchars($p["genre"]) ?></dd>
             </div>
             <div class="flex justify-between py-2">
               <dt class="text-gray-500 dark:text-slate-400">Kondisi</dt>
-              <dd class="font-semibold"><?= $p["kondisi"] ?></dd>
+              <dd class="font-semibold"><?= htmlspecialchars($p["kondisi"]) ?></dd>
             </div>
           </dl>
 

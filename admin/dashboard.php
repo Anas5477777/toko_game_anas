@@ -1,4 +1,5 @@
 <?php
+ require_once __DIR__ . "/includes/proteksi.php";
  require_once "../includes/functions.php";
  require_once "../includes/data-produk.php";
  $judul = "Dashboard";
