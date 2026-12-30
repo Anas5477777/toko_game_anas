@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 29, 2026 at 07:42 AM
+-- Generation Time: Dec 30, 2026 at 12:57 PM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.33
 
@@ -20,6 +20,25 @@ SET time_zone = "+00:00";
 --
 -- Database: `toko_game_anas`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `admin`
+--
+
+CREATE TABLE `admin` (
+  `id` int NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `admin`
+--
+
+INSERT INTO `admin` (`id`, `username`, `password`) VALUES
+(1, 'anas', '$2y$10$ECk4i0eSvrdpsH4aebc7EOiWo.NHTYI6238PrTH.1cwcA.jXg6NpS');
 
 -- --------------------------------------------------------
 
@@ -59,6 +78,13 @@ INSERT INTO `produk` (`id`, `nama`, `kategori`, `harga`, `gambar`, `detail`, `te
 --
 
 --
+-- Indexes for table `admin`
+--
+ALTER TABLE `admin`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `username` (`username`);
+
+--
 -- Indexes for table `produk`
 --
 ALTER TABLE `produk`
@@ -69,10 +95,16 @@ ALTER TABLE `produk`
 --
 
 --
+-- AUTO_INCREMENT for table `admin`
+--
+ALTER TABLE `admin`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
+
+--
 -- AUTO_INCREMENT for table `produk`
 --
 ALTER TABLE `produk`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
