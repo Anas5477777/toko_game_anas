@@ -225,7 +225,7 @@ function initFormDemo() {
       const status = form.querySelector("[data-form-status]");
       if (status) {
         status.textContent =
-          "Data lolos validasi. Mode demo: pesan belum dikirim ke server (menunggu PHP).";
+          "Data lolos validasi. Mode demo: pesan belum dikirim ke server.";
       }
       form.reset();
     });
